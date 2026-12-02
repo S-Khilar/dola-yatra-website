@@ -169,7 +169,7 @@ function titleForYear(year) {
 
 function Header() {
   return <header className="site-header">
-    <Link to="/" className="brand"><span className="brand-mark">✿</span><span>DOLA <b>YATRA</b><small>|| जय यादव जय माधव ||</small></span></Link>
+    <Link to="/" className="brand"><span className="brand-mark">✿</span><span>OUR <b>HERITAGE</b><small>|| जय यादव जय माधव ||</small></span></Link>
     
 <nav>
   <NavLink to="/">Home</NavLink>
@@ -221,7 +221,7 @@ function Footer() {
       </div>
 
       <small className="footer-copyright">
-        © 2018–2026 Dola Yatra Memory Archive · Preserving our tradition with love.
+        © 2018–2026 Our Heritage · Preserving our roots, traditions and memories.
       </small>
 
     </footer>
@@ -316,7 +316,7 @@ function Home() {
   return <><section className="hero">
     <div className="hero-powder powder-a"/><div className="hero-powder powder-b"/><div className="hero-powder powder-c"/>
     <div className="hero-copy"><span className="eyebrow">A TRADITION THAT BRINGS US TOGETHER</span>
-      <h1>Dola Yatra <span>A Journey of Memories</span>
+      <h1>Our Heritage <span>A Journey Through Our Roots &amp; Traditions</span>
       <span className="odia-family-name">ଖିଲାର ପରିବାର</span>
       </h1>
       <p>Every color tells a story. Every celebration creates a memory. Since 2018, we have been collecting the moments that make our village, our family and our tradition special.</p>
