@@ -39,6 +39,7 @@ export function AdminLogin() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
 
@@ -87,13 +88,44 @@ export function AdminLogin() {
           />
 
           <label>Password</label>
-          <input
-            type="password"
-            value={password}
-            onChange={e => setPassword(e.target.value)}
-            placeholder="Enter your password"
-            required
-          />
+          <div style={{ position: "relative" }}>
+            <input
+              type={showPassword ? "text" : "password"}
+              value={password}
+              onChange={e => setPassword(e.target.value)}
+              placeholder="Enter your password"
+              autoComplete="current-password"
+              style={{ paddingRight: "76px" }}
+              required
+            />
+            <button
+              type="button"
+              onClick={() => setShowPassword(previous => !previous)}
+              aria-label={showPassword ? "Hide password" : "Show password"}
+              aria-pressed={showPassword}
+              style={{
+                position: "absolute",
+                right: "10px",
+                top: "50%",
+                transform: "translateY(-50%)",
+                width: "auto",
+                padding: "5px 8px",
+                margin: 0,
+                background: "transparent",
+                color: "#6b5265",
+                border: "none",
+                boxShadow: "none",
+                cursor: "pointer",
+                fontSize: "13px"
+              }}
+            >
+              {showPassword ? "Hide" : "Show"}
+            </button>
+          </div>
+
+          <div style={{ textAlign: "right", margin: "8px 0 14px" }}>
+            <Link to="/admin/forgot-password">Forgot Password?</Link>
+          </div>
 
           {error && <div className="admin-error">{error}</div>}
 
@@ -102,7 +134,248 @@ export function AdminLogin() {
           </button>
         </form>
 
-        <Link to="/">← Return to Dola Yatra website</Link>
+        <Link to="/">← Return to Our Heritage website</Link>
+      </div>
+    </div>
+  );
+}
+
+// REQUEST A PASSWORD RESET EMAIL
+export function ForgotPassword() {
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+
+  async function handleResetRequest(e) {
+    e.preventDefault();
+    setLoading(true);
+    setError("");
+    setMessage("");
+
+    const redirectTo = `${window.location.origin}/admin/reset-password`;
+    const { error: resetError } = await supabase.auth.resetPasswordForEmail(
+      email,
+      { redirectTo }
+    );
+
+    if (resetError) {
+      setError(resetError.message);
+    } else {
+      setMessage("If an account exists for this email, a password-reset link has been sent. Please check your inbox and spam folder.");
+    }
+
+    setLoading(false);
+  }
+
+  return (
+    <div className="admin-page">
+      <div className="admin-card">
+        <div className="admin-logo">✿</div>
+        <h1>Reset Password</h1>
+        <p>Enter the email address linked to your administrator account.</p>
+
+        <form onSubmit={handleResetRequest}>
+          <label>Email address</label>
+          <input
+            type="email"
+            value={email}
+            onChange={e => setEmail(e.target.value)}
+            placeholder="Enter your admin email"
+            required
+          />
+
+          {error && <div className="admin-error">{error}</div>}
+          {message && <div className="admin-success">{message}</div>}
+
+          <button type="submit" disabled={loading}>
+            {loading ? "Sending..." : "Send reset link"}
+          </button>
+        </form>
+
+        <Link to="/admin/login">← Back to admin login</Link>
+      </div>
+    </div>
+  );
+}
+
+// SET A NEW PASSWORD AFTER OPENING THE EMAIL LINK
+export function ResetPassword() {
+  const navigate = useNavigate();
+  const [password, setPassword] = useState("");
+  const [confirmPassword, setConfirmPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
+  const [showConfirmPassword, setShowConfirmPassword] = useState(false);
+  const [loading, setLoading] = useState(true);
+  const [saving, setSaving] = useState(false);
+  const [ready, setReady] = useState(false);
+  const [error, setError] = useState("");
+  const [message, setMessage] = useState("");
+
+  useEffect(() => {
+    let active = true;
+
+    async function checkRecoverySession() {
+      const { data, error: sessionError } = await supabase.auth.getSession();
+      if (!active) return;
+
+      if (sessionError || !data.session) {
+        setError("This password-reset link is invalid or has expired. Please request a new one.");
+        setLoading(false);
+        return;
+      }
+
+      setReady(true);
+      setLoading(false);
+    }
+
+    checkRecoverySession();
+
+    const { data: { subscription } } = supabase.auth.onAuthStateChange(
+      (event, session) => {
+        if (!active) return;
+        if (event === "PASSWORD_RECOVERY" && session) {
+          setReady(true);
+          setLoading(false);
+          setError("");
+        }
+      }
+    );
+
+    return () => {
+      active = false;
+      subscription.unsubscribe();
+    };
+  }, []);
+
+  async function handlePasswordUpdate(e) {
+    e.preventDefault();
+    setError("");
+    setMessage("");
+
+    if (password.length < 8) {
+      setError("Please use at least 8 characters for your new password.");
+      return;
+    }
+
+    if (password !== confirmPassword) {
+      setError("The passwords do not match.");
+      return;
+    }
+
+    setSaving(true);
+    const { error: updateError } = await supabase.auth.updateUser({
+      password
+    });
+
+    if (updateError) {
+      setError(updateError.message);
+      setSaving(false);
+      return;
+    }
+
+    setMessage("Your password has been updated. You can now sign in with your new password.");
+    setSaving(false);
+    setTimeout(() => navigate("/admin/login", { replace: true }), 1800);
+  }
+
+  return (
+    <div className="admin-page">
+      <div className="admin-card">
+        <div className="admin-logo">✿</div>
+        <h1>Set New Password</h1>
+        {loading ? (
+          <p>Verifying your password-reset link...</p>
+        ) : ready ? (
+          <form onSubmit={handlePasswordUpdate}>
+            <label>New password</label>
+            <div style={{ position: "relative" }}>
+              <input
+                type={showPassword ? "text" : "password"}
+                value={password}
+                onChange={e => setPassword(e.target.value)}
+                placeholder="At least 8 characters"
+                minLength={8}
+                autoComplete="new-password"
+                style={{ paddingRight: "76px" }}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(previous => !previous)}
+                aria-label={showPassword ? "Hide new password" : "Show new password"}
+                aria-pressed={showPassword}
+                style={{
+                  position: "absolute",
+                  right: "10px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  width: "auto",
+                  padding: "5px 8px",
+                  margin: 0,
+                  background: "transparent",
+                  color: "#6b5265",
+                  border: "none",
+                  boxShadow: "none",
+                  cursor: "pointer",
+                  fontSize: "13px"
+                }}
+              >
+                {showPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+
+            <label>Confirm new password</label>
+            <div style={{ position: "relative" }}>
+              <input
+                type={showConfirmPassword ? "text" : "password"}
+                value={confirmPassword}
+                onChange={e => setConfirmPassword(e.target.value)}
+                placeholder="Enter the new password again"
+                minLength={8}
+                autoComplete="new-password"
+                style={{ paddingRight: "76px" }}
+                required
+              />
+              <button
+                type="button"
+                onClick={() => setShowConfirmPassword(previous => !previous)}
+                aria-label={showConfirmPassword ? "Hide confirm password" : "Show confirm password"}
+                aria-pressed={showConfirmPassword}
+                style={{
+                  position: "absolute",
+                  right: "10px",
+                  top: "50%",
+                  transform: "translateY(-50%)",
+                  width: "auto",
+                  padding: "5px 8px",
+                  margin: 0,
+                  background: "transparent",
+                  color: "#6b5265",
+                  border: "none",
+                  boxShadow: "none",
+                  cursor: "pointer",
+                  fontSize: "13px"
+                }}
+              >
+                {showConfirmPassword ? "Hide" : "Show"}
+              </button>
+            </div>
+
+            {error && <div className="admin-error">{error}</div>}
+            {message && <div className="admin-success">{message}</div>}
+
+            <button type="submit" disabled={saving}>
+              {saving ? "Updating..." : "Update password"}
+            </button>
+          </form>
+        ) : (
+          <>
+            {error && <div className="admin-error">{error}</div>}
+            <Link to="/admin/forgot-password">Request another reset link</Link>
+          </>
+        )}
+        <p><Link to="/admin/login">← Back to admin login</Link></p>
       </div>
     </div>
   );
@@ -629,12 +902,6 @@ export function AdminDashboard() {
               <p>Add family members, connect parents and preserve ancestral records.</p>
               <strong>Manage family tree →</strong>
             </Link>
-
-            <div className="admin-feature">
-              <h3>🌐 Languages</h3>
-              <p>Manage English and Odia editions.</p>
-              <span>Available in story editor</span>
-            </div>
           </div>
         </section>
       </main>
