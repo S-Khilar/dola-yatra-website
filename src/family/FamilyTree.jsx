@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from "react";
 import { supabase } from "../lib/supabase";
+import AncientGenealogy from "./AncientGenealogy";
 
 const NODE_WIDTH = 190;
 const NODE_HEIGHT = 90;
@@ -320,6 +321,8 @@ function FamilyTree() {
           <div className="family-hero-ornament">✦ <span>❀</span> ✦</div>
         </div>
       </section>
+
+      <AncientGenealogy />
 
       <section className="family-stats">
         <div className="family-stat-card"><span className="family-stat-icon">👨‍👩‍👧‍👦</span><strong>{members.length}</strong><span>FAMILY MEMBERS</span></div>

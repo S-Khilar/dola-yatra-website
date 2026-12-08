@@ -2,6 +2,8 @@ import { supabase } from "./lib/supabase";
 
 import {
   AdminLogin,
+  ForgotPassword,
+  ResetPassword,
   AdminGate,
   AdminDashboard,
   AdminStories
@@ -178,7 +180,7 @@ function Header() {
   <NavLink to="/videos">Videos</NavLink>
   <NavLink to="/archive">All posts</NavLink>
   <NavLink to="/anthem">Anthem</NavLink>
-  <NavLink to="/winners">🏆 Winners</NavLink>
+  <NavLink to="/winners"> Winners</NavLink>
   <NavLink to="/odia">ଓଡ଼ିଆ</NavLink>
   
 </nav>
@@ -221,7 +223,7 @@ function Footer() {
       </div>
 
       <small className="footer-copyright">
-        © 2018–2026 Our Heritage · Preserving our roots, traditions and memories.
+        © 2018-(2026) Our Heritage · Preserving our roots, traditions and memories.
       </small>
 
     </footer>
@@ -696,6 +698,8 @@ function App() {
               <Route path="/family-tree" element={<FamilyTree />} />
 
               <Route path="/admin/login" element={<AdminLogin />} />
+              <Route path="/admin/forgot-password" element={<ForgotPassword />} />
+              <Route path="/admin/reset-password" element={<ResetPassword />} />
 
               <Route
                 path="/admin"
