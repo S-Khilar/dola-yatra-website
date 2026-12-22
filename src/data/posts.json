@@ -44,7 +44,8 @@
     "images": [
       "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZ2O2mDqprNYgDnkuh_jlued9hEzU95X-EhPWCq9lePL2SfvhAFc2Qf0-PFUqbHIJcKwKOajHYeh99V83vlRJw0Ss7LscSvlieIdsF7r-L1ln2fOvS9EkdXXnmALpLnfN9tHu2OTrsxJ1axba4VAejZTBoZ-wA3zrttpQjhGRuAUE9Aql8uvHRYhNGpWhM/w336-h399/IMG-20220319-WA0008.jpg"
     ],
-    "videos": [],
+    "videos": [
+      "https://res.cloudinary.com/dlh1kgopl/video/upload/v1797963654/videoplayback_nvo44s.mp4"],
     "postType": "POST",
     "status": "LIVE"
   },
@@ -117,7 +118,7 @@
       "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnDpFPdpX9QgJjLgIx6a9lCH7vve3Ktycl2-yIRD0Kr23kl41riT-TfRoV-zCFTu2ISKCfsW0-ivdoFtGkUBzSK3qmGIrqOMAOF1ntB_mWkxcH3Y82ssygrkhBLaUAN-oJZD9ugAkJgOzLPAnD3a3FEefIB20yB78CHb5kSUt-tjuIdOFn7EWxGPspjXGx/w400-h185/IMG-20210329-WA0001.jpg",
       "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnDpFPdpX9QgJjLgIx6a9lCH7vve3Ktycl2-yIRD0Kr23kl41riT-TfRoV-zCFTu2ISKCfsW0-ivdoFtGkUBzSK3qmGIrqOMAOF1ntB_mWkxcH3Y82ssygrkhBLaUAN-oJZD9ugAkJgOzLPAnD3a3FEefIB20yB78CHb5kSUt-tjuIdOFn7EWxGPspjXGx/s1280/IMG-20210329-WA0001.jpg"
     ],
-    "videos": [],
+    "videos": ["https://res.cloudinary.com/dlh1kgopl/video/upload/v1797963654/videoplayback_1_tuajgk.mp4"],
     "postType": "POST",
     "status": "LIVE"
   },
@@ -375,7 +376,7 @@
       "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnDpFPdpX9QgJjLgIx6a9lCH7vve3Ktycl2-yIRD0Kr23kl41riT-TfRoV-zCFTu2ISKCfsW0-ivdoFtGkUBzSK3qmGIrqOMAOF1ntB_mWkxcH3Y82ssygrkhBLaUAN-oJZD9ugAkJgOzLPAnD3a3FEefIB20yB78CHb5kSUt-tjuIdOFn7EWxGPspjXGx/w400-h185/IMG-20210329-WA0001.jpg",
       "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEhnDpFPdpX9QgJjLgIx6a9lCH7vve3Ktycl2-yIRD0Kr23kl41riT-TfRoV-zCFTu2ISKCfsW0-ivdoFtGkUBzSK3qmGIrqOMAOF1ntB_mWkxcH3Y82ssygrkhBLaUAN-oJZD9ugAkJgOzLPAnD3a3FEefIB20yB78CHb5kSUt-tjuIdOFn7EWxGPspjXGx/s1280/IMG-20210329-WA0001.jpg"
     ],
-    "videos": [],
+    "videos": ["https://res.cloudinary.com/dlh1kgopl/video/upload/v1797963654/videoplayback_1_tuajgk.mp4"],
     "postType": "POST",
     "status": "LIVE"
   },
@@ -424,7 +425,7 @@
     "images": [
       "https://blogger.googleusercontent.com/img/b/R29vZ2xl/AVvXsEjZ2O2mDqprNYgDnkuh_jlued9hEzU95X-EhPWCq9lePL2SfvhAFc2Qf0-PFUqbHIJcKwKOajHYeh99V83vlRJw0Ss7LscSvlieIdsF7r-L1ln2fOvS9EkdXXnmALpLnfN9tHu2OTrsxJ1axba4VAejZTBoZ-wA3zrttpQjhGRuAUE9Aql8uvHRYhNGpWhM/w336-h399/IMG-20220319-WA0008.jpg"
     ],
-    "videos": [],
+    "videos": ["https://res.cloudinary.com/dlh1kgopl/video/upload/v1797963654/videoplayback_nvo44s.mp4"],
     "postType": "POST",
     "status": "LIVE"
   },

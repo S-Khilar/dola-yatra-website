@@ -2498,3 +2498,24 @@
     white-space:nowrap;
   }
 }
+
+.video-grid {
+  display: grid;
+  grid-template-columns: repeat(
+    auto-fit,
+    minmax(min(100%, 360px), 400px)
+  );
+  justify-content: center;
+  gap: 20px;
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.video-tile {
+  width: 100%;
+  min-width: 0;
+  box-sizing: border-box;
+}
+
